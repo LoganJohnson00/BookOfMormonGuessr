@@ -14,7 +14,7 @@ var app = builder.Build();
 app.UseCors();
 
 // Resolve data path
-var dataPath = Path.Combine(app.Environment.ContentRootPath, "..", "data", "book-of-mormon.json");
+var dataPath = Path.Combine(app.Environment.ContentRootPath, "book-of-mormon.json");
 if (!File.Exists(dataPath))
     throw new FileNotFoundException($"Scripture data not found at {dataPath}");
 
