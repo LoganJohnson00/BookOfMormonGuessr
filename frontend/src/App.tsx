@@ -107,7 +107,7 @@ export default function App() {
           <p className="text-ink-muted mb-8 leading-relaxed">
             Read a scripture passage, then guess the Book, Chapter, and Verse.
             <br />
-            5 rounds. Lowest score wins.
+            5 rounds. Fewest verses away wins.
           </p>
           <button
             onClick={handleStartGame}

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import type { VerseResponse } from "../types";
 
 interface Props {
@@ -11,6 +11,11 @@ export default function ScriptureDisplay({ verse }: Props) {
   const scrollToTarget = () => {
     targetRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
+
+  useEffect(() => {
+    const timer = setTimeout(scrollToTarget, 100);
+    return () => clearTimeout(timer);
+  }, [verse]);
 
   return (
     <div className="relative">

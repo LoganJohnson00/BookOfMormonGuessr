@@ -6,7 +6,7 @@ interface Props {
 }
 
 export default function Scoreboard({ currentRound, results }: Props) {
-  const totalScore = results.reduce((sum, r) => sum + r.score, 0);
+  const totalDistance = results.reduce((sum, r) => sum + r.distance, 0);
 
   return (
     <div className="flex items-center justify-between bg-white rounded-xl border border-border px-5 py-3 shadow-sm">
@@ -19,9 +19,9 @@ export default function Scoreboard({ currentRound, results }: Props) {
               key={r}
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                 result
-                  ? result.score === 0
+                  ? result.distance === 0
                     ? "bg-success text-white"
-                    : result.score < 1000
+                    : result.distance <= 10
                       ? "bg-gold text-white"
                       : "bg-ink-muted text-white"
                   : isCurrent
@@ -37,9 +37,9 @@ export default function Scoreboard({ currentRound, results }: Props) {
 
       <div className="text-right">
         <div className="text-xs text-ink-muted font-medium uppercase tracking-wide">
-          Score
+          Verses Away
         </div>
-        <div className="text-xl font-bold text-ink font-mono">{totalScore}</div>
+        <div className="text-xl font-bold text-ink font-mono">{totalDistance}</div>
       </div>
     </div>
   );

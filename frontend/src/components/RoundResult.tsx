@@ -18,7 +18,9 @@ export default function RoundResult({ result, onNext, isLastRound }: Props) {
         ) : isClose ? (
           <div className="text-4xl font-bold text-gold">So Close!</div>
         ) : (
-          <div className="text-4xl font-bold text-ink">+{result.score}</div>
+          <div className="text-4xl font-bold text-ink">
+            {result.distance} verse{result.distance !== 1 ? "s" : ""} away
+          </div>
         )}
       </div>
 

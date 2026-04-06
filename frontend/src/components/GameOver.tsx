@@ -6,13 +6,13 @@ interface Props {
 }
 
 export default function GameOver({ rounds, onPlayAgain }: Props) {
-  const totalScore = rounds.reduce((sum, r) => sum + r.score, 0);
+  const totalDistance = rounds.reduce((sum, r) => sum + r.distance, 0);
 
-  const getRating = (score: number) => {
-    if (score === 0) return "Scripture Scholar";
-    if (score < 1000) return "Gospel Doctrine Teacher";
-    if (score < 3000) return "Seminary Student";
-    if (score < 8000) return "Primary Kid";
+  const getRating = (distance: number) => {
+    if (distance === 0) return "Scripture Scholar";
+    if (distance <= 25) return "Gospel Doctrine Teacher";
+    if (distance <= 100) return "Seminary Student";
+    if (distance <= 500) return "Primary Kid";
     return "Investigator";
   };
 
@@ -21,10 +21,10 @@ export default function GameOver({ rounds, onPlayAgain }: Props) {
       <h2 className="font-serif text-3xl font-bold text-ink mb-2">
         Game Over
       </h2>
-      <p className="text-ink-muted mb-6">{getRating(totalScore)}</p>
+      <p className="text-ink-muted mb-6">{getRating(totalDistance)}</p>
 
-      <div className="text-6xl font-bold text-ink mb-1">{totalScore}</div>
-      <p className="text-sm text-ink-muted mb-8">Total Golf Score (lower is better)</p>
+      <div className="text-6xl font-bold text-ink mb-1">{totalDistance}</div>
+      <p className="text-sm text-ink-muted mb-8">Total verses away (lower is better)</p>
 
       <div className="space-y-2 mb-8">
         {rounds.map((r) => (
@@ -42,7 +42,7 @@ export default function GameOver({ rounds, onPlayAgain }: Props) {
               {r.distance}v away
             </span>
             <span className="font-bold text-ink w-16 text-right">
-              +{r.score}
+              +{r.distance}
             </span>
           </div>
         ))}
